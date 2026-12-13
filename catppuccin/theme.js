@@ -77,7 +77,10 @@
           },
           "Catppuccin"
         ),
-        Spicetify.React.createElement("div", { className: "x-settings-row" }, [
+        Spicetify.React.createElement("div", {
+          className: "x-settings-row",
+          "data-settings-row": "true",
+        }, [
           Spicetify.React.createElement(
             "div",
             { className: "x-settings-firstColumn" },
@@ -85,7 +88,7 @@
               Spicetify.React.createElement(
                 "label",
                 {
-                  htmlFor: "desktop.settings.selectLanguage",
+                  htmlFor: "catppuccin-accent-color",
                   className:
                     "TextElement-bodySmall-textSubdued-text encore-text-body-small",
                   "data-encore-id": "type",
@@ -103,7 +106,7 @@
                   "select",
                   {
                     className: "main-dropDown-dropDown",
-                    id: "desktop.settings.selectLanguage",
+                    id: "catppuccin-accent-color",
                     dir: "auto",
                     value: selectedValue,
                     onChange: (event) => {
@@ -132,22 +135,43 @@
 
   // Function to insert our section into the settings page
   function insertOption(name) {
-    if (name !== "/preferences") return;
+    if (
+      name !== "/preferences" &&
+      name !== "/settings" &&
+      !name?.includes("settings") &&
+      !document.querySelector("[data-testid='settings-page']")
+    ) return;
 
+    let attempts = 0;
     const checkHeaderInterval = setInterval(() => {
-      const header = document.querySelector("[data-testid='settings-page'] > div:first-of-type, .x-settings-headerContainer");
+      attempts += 1;
+      const header = document.querySelector(".x-settings-headerContainer");
 
       if (header) {
         clearInterval(checkHeaderInterval);
 
-        const sectionContainer = document.createElement("div");
-        Spicetify.ReactDOM.render(
-          Spicetify.React.createElement(Section),
-          sectionContainer
+        let sectionContainer = document.getElementById(
+          "catppuccin-settings-section"
         );
-        header.parentNode.insertBefore(sectionContainer, header.nextSibling);
+        if (!sectionContainer) {
+          sectionContainer = document.createElement("div");
+          sectionContainer.id = "catppuccin-settings-section";
+          Spicetify.ReactDOM.render(
+            Spicetify.React.createElement(Section),
+            sectionContainer
+          );
+        }
+
+        if (
+          sectionContainer.parentNode !== header.parentNode ||
+          sectionContainer.previousSibling !== header
+        ) {
+          header.parentNode.insertBefore(sectionContainer, header.nextSibling);
+        }
+      } else if (attempts >= 100) {
+        clearInterval(checkHeaderInterval);
       }
-    }, 1);
+    }, 100);
   }
 
   // Hotload useEffect
