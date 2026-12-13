@@ -242,6 +242,12 @@
   padding-left: 100%;
   background-image: var(--spice-equalizer);
 }
+:root .main-trackList-rowMarker > img {
+  content: var(--spice-equalizer);
+}
+:root [data-playing-indicator] {
+  color: var(--spice-text) !important;
+}
 :root .view-homeShortcutsGrid-equaliser {
   background-image: var(--spice-equalizer);
   background-size: cover;

@@ -97,6 +97,14 @@
     background-image: var(--spice-equalizer);
   }
 
+  .main-trackList-rowMarker > img {
+    content: var(--spice-equalizer);
+  }
+
+  [data-playing-indicator] {
+    color: var(--spice-text) !important;
+  }
+
   .view-homeShortcutsGrid-equaliser {
     background-image: var(--spice-equalizer);
     background-size: cover;
