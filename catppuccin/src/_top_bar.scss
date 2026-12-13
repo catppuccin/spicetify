@@ -1,5 +1,6 @@
 :root .Root__top-bar header,
 :root .main-topBar-container {
+  background-color: var(--spice-main) !important;
 
   // Normalize button hover effect
   button:not(.x-searchInput-searchInputClearButton),
@@ -9,7 +10,12 @@
   }
 
   .main-topBar-background {
-    background-color: var(--spice-mantle) !important;
+    --background-base: var(--spice-main) !important;
+    background-color: var(--spice-main) !important;
+  }
+
+  .main-topBar-overlay {
+    background-color: var(--spice-main) !important;
   }
 
   .Svg-img-24-icon.home-active-icon {
@@ -26,11 +32,16 @@
     }
   }
 
-  .main-topBar-background {
-    background-color: var(--spice-main) !important;
-  }
-
   .main-entityHeader-withBackgroundImage {
     background-color: rgba(var(--spice-rgb-player), 0.2);
+  }
+}
+
+:root .main-home-filterChipsSection {
+  --background-base: var(--spice-main) !important;
+  background-color: var(--spice-main) !important;
+
+  &::after {
+    background-color: var(--spice-main) !important;
   }
 }

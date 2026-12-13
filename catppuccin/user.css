@@ -125,6 +125,10 @@
   color: rgba(var(--spice-rgb-sidebar-text), 0.8);
 }
 
+:root .Root__top-bar header,
+:root .main-topBar-container {
+  background-color: var(--spice-main) !important;
+}
 :root .Root__top-bar header button:not(.x-searchInput-searchInputClearButton),
 :root .Root__top-bar header .main-topBar-button,
 :root .main-topBar-container button:not(.x-searchInput-searchInputClearButton),
@@ -134,7 +138,12 @@
 }
 :root .Root__top-bar header .main-topBar-background,
 :root .main-topBar-container .main-topBar-background {
-  background-color: var(--spice-mantle) !important;
+  --background-base: var(--spice-main) !important;
+  background-color: var(--spice-main) !important;
+}
+:root .Root__top-bar header .main-topBar-overlay,
+:root .main-topBar-container .main-topBar-overlay {
+  background-color: var(--spice-main) !important;
 }
 :root .Root__top-bar header .Svg-img-24-icon.home-active-icon,
 :root .main-topBar-container .Svg-img-24-icon.home-active-icon {
@@ -149,13 +158,16 @@
 :root .main-topBar-container .x-searchInput-searchInputInput::placeholder {
   color: rgba(var(--spice-rgb-subtext), 0.3);
 }
-:root .Root__top-bar header .main-topBar-background,
-:root .main-topBar-container .main-topBar-background {
-  background-color: var(--spice-main) !important;
-}
 :root .Root__top-bar header .main-entityHeader-withBackgroundImage,
 :root .main-topBar-container .main-entityHeader-withBackgroundImage {
   background-color: rgba(var(--spice-rgb-player), 0.2);
+}
+:root .main-home-filterChipsSection {
+  --background-base: var(--spice-main) !important;
+  background-color: var(--spice-main) !important;
+}
+:root .main-home-filterChipsSection::after {
+  background-color: var(--spice-main) !important;
 }
 
 :root .encore-dark-theme .encore-inverted-light-set {
