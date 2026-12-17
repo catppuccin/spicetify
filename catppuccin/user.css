@@ -125,10 +125,6 @@
   color: rgba(var(--spice-rgb-sidebar-text), 0.8);
 }
 
-:root .Root__top-bar header,
-:root .main-topBar-container {
-  background-color: var(--spice-main) !important;
-}
 :root .Root__top-bar header button:not(.x-searchInput-searchInputClearButton),
 :root .Root__top-bar header .main-topBar-button,
 :root .main-topBar-container button:not(.x-searchInput-searchInputClearButton),
@@ -136,14 +132,25 @@
   color: var(--spice-subtext) !important;
   background-color: var(--spice-main-elevated) !important;
 }
+:root .Root__top-bar header,
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) {
+  background-color: var(--spice-main) !important;
+}
 :root .Root__top-bar header .main-topBar-background,
-:root .main-topBar-container .main-topBar-background {
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) .main-topBar-background {
   --background-base: var(--spice-main) !important;
   background-color: var(--spice-main) !important;
 }
 :root .Root__top-bar header .main-topBar-overlay,
-:root .main-topBar-container .main-topBar-overlay {
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) .main-topBar-overlay {
   background-color: var(--spice-main) !important;
+}
+:root .main-topBar-container,
+:root .main-topBar-container .main-topBar-background,
+:root .main-topBar-container .main-topBar-overlay,
+:root .main-topBar-container .main-topBar-topbarContent,
+:root .main-topBar-container .main-entityHeader-topbarContent {
+  transition: none !important;
 }
 :root .Root__top-bar header .Svg-img-24-icon.home-active-icon,
 :root .main-topBar-container .Svg-img-24-icon.home-active-icon {
