@@ -93,7 +93,16 @@
 :root .Root__now-playing-bar .main-addButton-active:hover {
   color: var(--spice-red);
 }
-:root .Root__now-playing-bar .x-progressBar-progressBarBg > div > div {
+
+:root .playback-progressbar .progress-bar {
+  --bg-color: var(--spice-surface1);
+  --mg-color: var(--spice-overlay0);
+  --fg-color: var(--spice-text);
+  --is-active-fg-color: var(--spice-text);
+}
+
+:root .playback-progressbar-isInteractive .progress-bar__slider {
+  display: flex;
   background-color: var(--spice-text);
 }
 
@@ -123,9 +132,25 @@
   color: var(--spice-subtext) !important;
   background-color: var(--spice-main-elevated) !important;
 }
+:root .Root__top-bar header,
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) {
+  background-color: var(--spice-main) !important;
+}
 :root .Root__top-bar header .main-topBar-background,
-:root .main-topBar-container .main-topBar-background {
-  background-color: var(--spice-mantle) !important;
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) .main-topBar-background {
+  --background-base: var(--spice-main) !important;
+  background-color: var(--spice-main) !important;
+}
+:root .Root__top-bar header .main-topBar-overlay,
+:root .main-topBar-container:has(> .main-topBar-background[style*="opacity: 1"]) .main-topBar-overlay {
+  background-color: var(--spice-main) !important;
+}
+:root .main-topBar-container,
+:root .main-topBar-container .main-topBar-background,
+:root .main-topBar-container .main-topBar-overlay,
+:root .main-topBar-container .main-topBar-topbarContent,
+:root .main-topBar-container .main-entityHeader-topbarContent {
+  transition: none !important;
 }
 :root .Root__top-bar header .Svg-img-24-icon.home-active-icon,
 :root .main-topBar-container .Svg-img-24-icon.home-active-icon {
@@ -140,13 +165,16 @@
 :root .main-topBar-container .x-searchInput-searchInputInput::placeholder {
   color: rgba(var(--spice-rgb-subtext), 0.3);
 }
-:root .Root__top-bar header .main-topBar-background,
-:root .main-topBar-container .main-topBar-background {
-  background-color: var(--spice-main) !important;
-}
 :root .Root__top-bar header .main-entityHeader-withBackgroundImage,
 :root .main-topBar-container .main-entityHeader-withBackgroundImage {
   background-color: rgba(var(--spice-rgb-player), 0.2);
+}
+:root .main-home-filterChipsSection {
+  --background-base: var(--spice-main) !important;
+  background-color: var(--spice-main) !important;
+}
+:root .main-home-filterChipsSection::after {
+  background-color: var(--spice-main) !important;
 }
 
 :root .encore-dark-theme .encore-inverted-light-set {
@@ -221,6 +249,12 @@
   padding-left: 100%;
   background-image: var(--spice-equalizer);
 }
+:root .main-trackList-rowMarker > img {
+  content: var(--spice-equalizer);
+}
+:root [data-playing-indicator] {
+  color: var(--spice-text) !important;
+}
 :root .view-homeShortcutsGrid-equaliser {
   background-image: var(--spice-equalizer);
   background-size: cover;
@@ -251,4 +285,14 @@
 :root .main-contextMenu-menuItemButton:hover,
 :root .main-contextMenu-menuItemButton:not([aria-checked=true]):focus {
   color: var(--spice-subtext);
+}
+
+.spotify__container--is-desktop:not(.fullscreen) body::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  z-index: 999;
+  backdrop-filter: brightness(2.12);
+  width: 135px;
+  height: 64px;
 }

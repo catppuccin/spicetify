@@ -97,6 +97,14 @@
     background-image: var(--spice-equalizer);
   }
 
+  .main-trackList-rowMarker > img {
+    content: var(--spice-equalizer);
+  }
+
+  [data-playing-indicator] {
+    color: var(--spice-text) !important;
+  }
+
   .view-homeShortcutsGrid-equaliser {
     background-image: var(--spice-equalizer);
     background-size: cover;
@@ -142,4 +150,14 @@
   .main-contextMenu-menuItemButton:not([aria-checked="true"]):focus {
     color: var(--spice-subtext);
   }
+}
+
+.spotify__container--is-desktop:not(.fullscreen) body::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  z-index: 999;
+  backdrop-filter: brightness(2.12);
+  width: 135px;
+  height: 64px;
 }

@@ -47,8 +47,17 @@
     color: var(--spice-red);
   }
 
-  // Progress bar
-  .x-progressBar-progressBarBg>div>div {
-    background-color: var(--spice-text);
-  }
+}
+
+// Progress bar
+:root .playback-progressbar .progress-bar {
+  --bg-color: var(--spice-surface1);
+  --mg-color: var(--spice-overlay0);
+  --fg-color: var(--spice-text);
+  --is-active-fg-color: var(--spice-text);
+}
+
+:root .playback-progressbar-isInteractive .progress-bar__slider {
+  display: flex;
+  background-color: var(--spice-text);
 }
